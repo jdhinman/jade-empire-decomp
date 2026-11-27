@@ -1,0 +1,97 @@
+name: Verify C++ Match (Mirage Live Compiler)
+
+on:
+  pull_request:
+    paths:
+      - 'src/**/*.cpp'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verify-match:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify changed C++ functions on msvc-2003
+        id: verify
+        env:
+          PROJECT_ID: jade-empire-se
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node - <<'EOF'
+          const { execSync } = require('node:child_process');
+          const { readFileSync, writeFileSync, existsSync } = require('node:fs');
+          const { basename } = require('node:path');
+
+          const projectId = process.env.PROJECT_ID;
+          const files = execSync(`git diff --name-only --diff-filter=AM ${process.env.BASE_SHA} ${process.env.HEAD_SHA} -- 'src/**/*.cpp'`, { encoding: 'utf8' })
+            .split('\n').map(s => s.trim()).filter(Boolean);
+
+          if (!files.length) {
+            console.log('No src/**/*.cpp files changed.');
+            process.exit(0);
+          }
+
+          (async () => {
+            let allPassed = true;
+            const rows = [];
+            const details = [];
+
+            for (const f of files) {
+              if (!existsSync(f)) continue;
+              const fnId = basename(f, '.cpp');
+              const code = readFileSync(f, 'utf8');
+              const res = await fetch('https://mirage.fyi/api/v1/try', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ project_id: projectId, fn_id: fnId, candidate_cpp: code }),
+              });
+              const d = await res.json();
+              const ok = Boolean(d.ok && d.fakematch_clean && d.full_tu_compiled && d.matched);
+              if (!ok) allPassed = false;
+              const status = ok ? '✅ 100% Match' : (!d.fakematch_clean ? `❌ Quality Gate (${(d.fakematch_flags||[]).join(', ')})` : (!d.full_tu_compiled ? `❌ Compile Error (exit ${d.cl_exit})` : `⚠️ ${d.objdiff_pct}%`));
+              rows.push(`| [\`${fnId}\`](https://mirage.fyi/p/${projectId}/fn/${fnId}) | ${status} | ${d.wall_ms ?? '-'} ms |`);
+              if (!ok) {
+                const msg = d.asm_diff_hunk || d.cl_diagnostics || d.error || 'Verification failed';
+                details.push(`### \`${fnId}\`\n\`\`\`diff\n${String(msg).slice(0, 1800)}\n\`\`\``);
+              }
+            }
+
+            const summary = [
+              `## Mirage Live Compiler Check (\`${projectId}\`)`,
+              '',
+              '| Function | Result | Time |',
+              '|---|---|---|',
+              ...rows,
+              '',
+              ...details,
+            ].join('\n');
+
+            writeFileSync('verify_summary.md', summary);
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              writeFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+            }
+            console.log(summary);
+            if (!allPassed) process.exit(1);
+          })();
+          EOF
+
+      - name: Comment verification report on PR
+        if: always() && hashFiles('verify_summary.md') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('verify_summary.md', 'utf8');
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body,
+            });
