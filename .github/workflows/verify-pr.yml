@@ -3,6 +3,7 @@ name: Verify C++ Match (Mirage Live Compiler)
 on:
   pull_request:
     paths:
+      - 'src/**/*.c'
       - 'src/**/*.cpp'
 
 permissions:
@@ -30,11 +31,11 @@ jobs:
           const { basename } = require('node:path');
 
           const projectId = process.env.PROJECT_ID;
-          const files = execSync(`git diff --name-only --diff-filter=AM ${process.env.BASE_SHA} ${process.env.HEAD_SHA} -- 'src/**/*.cpp'`, { encoding: 'utf8' })
+          const files = execSync(`git diff --name-only --diff-filter=AM ${process.env.BASE_SHA} ${process.env.HEAD_SHA} -- 'src/**/*.c' 'src/**/*.cpp'`, { encoding: 'utf8' })
             .split('\n').map(s => s.trim()).filter(Boolean);
 
           if (!files.length) {
-            console.log('No src/**/*.cpp files changed.');
+            console.log('No src/**/*.{c,cpp} files changed.');
             process.exit(0);
           }
 
@@ -45,7 +46,7 @@ jobs:
 
             for (const f of files) {
               if (!existsSync(f)) continue;
-              const fnId = basename(f, '.cpp');
+              const fnId = basename(f).replace(/\.(?:cpp|c)$/i, '');
               const code = readFileSync(f, 'utf8');
               const res = await fetch('https://mirage.fyi/api/v1/try', {
                 method: 'POST',
