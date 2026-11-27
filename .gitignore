@@ -1,0 +1,14 @@
+*.exe
+*.dll
+*.pdb
+*.obj
+*.o
+*.lib
+*.dv2
+*.bif
+*.erf
+*.rim
+*.key
+*.log
+build/
+.vs/
