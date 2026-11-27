@@ -1,11 +1,11 @@
 # Contributing
 
-You can contribute via **GitHub Pull Request**, the **Browser Sandbox**, or an **AI Assistant**:
+You can contribute via **Git Pull Request** (`https://git.mirage.fyi/mirage/jade-empire-decomp`), the **Browser Sandbox**, or an **AI Assistant**:
 
-### Option 1 — Submit via GitHub Pull Request
+### Option 1 — Submit via Git Pull Request
 1. Fork this repository and add your verified C++ file at `src/<Subsystem>/<fn_id>.cpp` (e.g. `src/Engine_Runtime_CRT/<fn_id>.cpp`).
 2. Open a Pull Request against `main`.
-3. Our **Mirage Live Compiler CI** automatically compiles every changed `src/**/*.cpp` file on the real `msvc-2003` compiler via `https://mirage.fyi/api/v1/try` and posts the exact match percentage and assembly diff directly on your PR!
+3. Every changed `src/**/*.cpp` file can be verified live on the real `msvc-2003` compiler via `https://mirage.fyi/api/v1/try`.
 4. PRs where all changed functions hit **100% match** and pass clean-C++ quality rules turn green and are ready to merge.
 
 ### Option 2 — Browser Sandbox (Zero Install)
