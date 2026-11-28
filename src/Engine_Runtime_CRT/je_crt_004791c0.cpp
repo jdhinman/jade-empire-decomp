@@ -5,13 +5,10 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_004791c0
 /*
  * Notes:
- * Purpose: Performs SetAtGrow-style assignment into an embedded dynamic array of 12-byte elements on a container object (`this->m_arr[idx] = val`).
- * 
- * Struct Offsets: On the outer container (`ECX`), `m_arr` starts at offset `+0x1c`. Inside `ElemArray` (`EDI`), `+0x00` is the current element count (`num`), `+0x04` is capacity/allocation (`alloc`), and `+0x08` is the contiguous `Elem12* data` buffer. The global context pointer holds a debug reporter pointer at offset `+0x08` (`m_pDebug`).
- * 
- * ABI & Codegen Rationale: Uses `__thiscall` with two 4-byte stack parameters (`int32_t idx`, `const Elem12& val`), returning with `ret 0x8`. MSVC 2003 evaluates `idx >= m_arr.num` directly via `[ecx+0x1c]`, then hoists `&this->m_arr` (`lea edi, [ecx+0x1c]`) across the growth call (`je_crt_00478eb0`), the inlined `operator[]` bounds check (`je_res_006531f0` at line `0x72b`), and the `12`-byte indexed assignment (`lea eax, [esi+esi*2]; lea ecx, [ecx+eax*4]; call je_crt_00653700`).
- * 
- * Edge Cases: If `idx < 0`, the initial signed comparison `idx >= num` may be false (when `num >= 0`), so growth is skipped and the inlined `operator[]` catches `idx < 0 || idx >= num` and invokes the debug assertion reporter before indexing into `data[idx]`.
+ * Purpose: OuterObj::sub_004791c0 implements a SetAtGrow-style indexed element assignment into an embedded dynamic array at offset 0x1c of the owning object.
+ * Struct Offsets: OuterObj+0x1c holds Array12 (m_nCount at +0x00 / OuterObj+0x1c, m_nCapacity at +0x04 / OuterObj+0x20, m_pData at +0x08 / OuterObj+0x24). Each array element (Elem12) is 12 bytes (indexed via esi*3*4 = esi*12). GlobalCtx+0x08 holds AssertMgr*.
+ * ABI & Codegen Rationale: Uses __thiscall (ecx = OuterObj*, 2 stack arguments: int32_t idx and const Elem12& val, callee cleanup ret 0x8). Comparing idx against m_arr.m_nCount before caching &m_arr in edi matches the delayed push edi and lea edi, [ecx+0x1c]. Calling Array12::Resize(idx + 1) (je_crt_00478eb0) when idx >= m_nCount, followed by an inlined Array12::operator[] bounds check (idx < 0 || idx >= m_nCount) invoking AssertMgr::Log(0x72b, ..., 0) (je_res_006531f0) and Elem12::operator=(val) (je_crt_00653700), reproduces the exact 29-instruction sequence.
+ * Edge Cases: Negative idx skips Resize (since signed idx < m_nCount when m_nCount >= 0) and triggers the bounds-check assertion at line 1835 (0x72b) before attempting element assignment; if Resize fails to grow m_nCount past idx, the assertion also fires.
  */
 
 #include "je_common.h"

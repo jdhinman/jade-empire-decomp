@@ -5,7 +5,21 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_00457dc0
 /*
  * Notes:
- * Engine_Runtime_CRT.cpp __thiscall method (VA 0x00457DC0, 83 bytes, this in ECX, plain ret) that frees every element pointer in a dynamic pointer array container and resets its element count to zero without deallocating the backing buffer. Struct layout: offset +0x10 holds signed int32_t m_nCount, and offset +0x18 holds void** m_pData. Codegen rationale: caching m_nCount into a local int32_t count before the loop keeps the loop bound in EBX across the __cdecl free helper call (je_crt_006b2306), while inlining GetAt(i) emits the signed bounds check (i < 0 || i >= m_nCount) inside the loop body aligned with mov edi, edi; out-of-bounds indices invoke AssertLogger::Report(0x72b, g_szAssertFile, 0) via [g_pAssertSystem+0x8] (je_res_006531f0). Edge cases: if m_nCount <= 0, the loop is skipped and m_nCount is written as 0; individual element pointers are passed directly to je_crt_006b2306 without null-checking or zeroing slots.
+ * Purpose: Iterates through all active pointer entries in a dynamic pointer array, frees each element via the CRT __cdecl deallocator (je_crt_006b2306 / free), and resets the active element count to 0 while preserving the backing buffer pointer.
+ * 
+ * Struct Offsets:
+ * - this+0x10 (int32_t m_nCount): Signed active element count, cached into EBX before the loop and cleared to 0 after completion.
+ * - this+0x14 (int32_t m_nAlloc): Capacity field separating m_nCount and m_pData.
+ * - this+0x18 (void** m_pData): Backing array of 4-byte pointers indexed as [ecx + esi*4].
+ * - Global ptr+0x8 (CDebugLog* m_pLog): Debug/logging object loaded from global pointer ds:<addr> at offset +0x8.
+ * 
+ * ABI & Codegen Rationale:
+ * - Non-static member function using __thiscall (this in ECX, 0 stack args, plain ret).
+ * - Caching m_nCount in a local variable before the for-loop explains why EBX holds the upper bound while the inlined operator[] still re-loads [edi+0x10] for its bounds check (idx < 0 || idx >= m_nCount), calling __thiscall je_res_006531f0(0x72b, filename, 0) on failure.
+ * - Passing (*this)[i] to __cdecl free emits push edx / call / add esi, 1 / add esp, 4 under P4 (/G7) scheduling, along with the mov edi, edi loop-alignment NOP.
+ * 
+ * Edge Cases:
+ * - When m_nCount <= 0 (test ebx, ebx; jle), the loop body is bypassed and m_nCount is still explicitly zeroed at exit; m_pData itself is not freed.
  */
 
 #include "je_common.h"
