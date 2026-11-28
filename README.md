@@ -17,13 +17,13 @@ Community compiler-matching C++ preservation project for BioWare's Jade Empire: 
 | Compiler | MSVC .NET 2003 (`cl.exe 13.10.3077`, 32-bit x86) |
 | Canonical Flags | `/O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope` |
 | Total Indexed Functions | 9,220 (2.60 MB `.text`) |
-| Verified 100% Matches | 1,253 functions (251,580 B) |
+| Verified 100% Matches | 1,254 functions (252,735 B) |
 
 ## Subsystem Breakdown
 
 | Subsystem | Functions Matched | Bytes Matched |
 |---|---|---|
-| `Engine_Runtime_CRT.cpp` | 290 / 3,274 | 50.6 KB / 0.93 MB (5.32%) |
+| `Engine_Runtime_CRT.cpp` | 291 / 3,274 | 51.7 KB / 0.93 MB (5.44%) |
 | `Aurora_Renderer_D3D9.cpp` | 432 / 2,452 | 89.6 KB / 0.73 MB (12.04%) |
 | `BioWare_GameLogic.cpp` | 355 / 2,055 | 71.2 KB / 0.55 MB (12.59%) |
 | `UI_GUI_Menus.cpp` | 49 / 432 | 9.7 KB / 0.12 MB (7.80%) |
