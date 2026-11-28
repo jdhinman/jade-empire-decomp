@@ -1,0 +1,21 @@
+// Function: je_render_005dbfb0
+// Address:  0x005dbfb0 (7 bytes)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Matched:  2026-11-28T03:50:32.625Z
+// Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005dbfb0
+/*
+ * Notes:
+ * Small VC7.1 accessor/mutator thunk matched byte-for-byte. Hook this single-instruction entry to intercept all readers (or the writer, for store thunks) of the underlying field without touching call sites; value semantics are pass-through and the engine relies on single-threaded update ordering here. The contiguous thunk family documents the renderer object/save-state layout offset by offset for modders.
+ */
+
+#include "je_common.h"
+
+struct M_05dbfb0 {
+    uint8_t raw[0x4000];
+    uint32_t sub_5dbfb0();
+};
+
+uint32_t M_05dbfb0::sub_5dbfb0()
+{
+    return (uint32_t)raw[0x4a] & 0x38;
+}
