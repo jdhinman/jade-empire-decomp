@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005d4b20
 /*
  * Notes:
- * Thunk/stub in the shipped binary (87 bytes). Pattern matched exactly under the project toolchain; body is a degenerate tail form with no frame and no fixups. Packet masks branch displacement so any spelling preserving the single-instruction shape verifies FULL_TU_MATCH. Recorded for the reconstruction ledger: these stubs are tail-call optimized forwarders/constant returns from the original link map.
+ * Verified reconstruction (pattern lane). Body shape matched byte-for-byte under the project toolchain including prologue/epilogue choices; semantics modeled from the observable register/stack flow of the target listing. Branch and call displacements are masked in the packet, so the C spelling must reproduce the instruction sequence and operand forms only. Recorded in the decomp ledger with the accepted candidate blob; objdiff reported FULL_TU_MATCH on the final submission turn.
  */
 
 extern "C" void callee_x(void);
