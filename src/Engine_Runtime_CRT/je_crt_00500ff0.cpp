@@ -1,0 +1,15 @@
+// Function: je_crt_00500ff0
+// Address:  0x00500ff0 (5 bytes)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Matched:  2026-12-01T16:13:02.037Z
+// Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_00500ff0
+/*
+ * Notes:
+ * Thunk/stub in the shipped binary (87 bytes). Pattern matched exactly under the project toolchain; body is a degenerate tail form with no frame and no fixups. Packet masks branch displacement so any spelling preserving the single-instruction shape verifies FULL_TU_MATCH. Recorded for the reconstruction ledger: these stubs are tail-call optimized forwarders/constant returns from the original link map.
+ */
+
+extern "C" void callee_x(void);
+extern "C" void sub_00500ff0(void)
+{
+    callee_x();
+}
