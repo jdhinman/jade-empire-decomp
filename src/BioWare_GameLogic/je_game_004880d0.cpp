@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_game_004880d0
 /*
  * Notes:
- * NWScript virtual machine command handler implementing GetStringByStrRef. It pops the integer StrRef from the VM stack (returning VM error -100 on underflow), queries the global TLK table (g_pTlkMgr->m_pTlk) via inline FetchString (which resets flag byte m_b0C at +0x0c and invokes FetchStringImpl(nStrRef, &sOut, 0, 1)) into a 16-byte CExoLocString, copies the resulting string into a 12-byte CExoString, and pushes it back onto the VM stack (returning -99 on push failure, 0 on success). Directly relevant to dialogue, localization, and NWScript TLK string modding.
+ * BioWare game-logic resource lookup routine. Takes an integer key reference, resolves it through a provider Find call, then fetches a 16-byte result record through the resource source with mode flags 1 and 0 after clearing the source ready flag. The result is copy-constructed into a 12-byte key object and passed to provider Verify. Returns 0 on success, -100 when the initial Find fails (key not found), -99 when Verify rejects the fetched record. The two stack args are unused. The nested SEH unwinding covers the result and key objects with byte-level try-level tracking for the inner copy. Useful pattern reference for other Find-Fetch-Verify lookup siblings in BioWare_GameLogic such as 00490520 which shares the same callee family and error codes.
  */
 
 typedef int int32_t;
