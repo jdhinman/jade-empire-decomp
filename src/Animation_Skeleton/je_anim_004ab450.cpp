@@ -1,6 +1,6 @@
 // Function: je_anim_004ab450
 // Address:  0x004ab450 (230 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-11-30T06:48:13.508Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_anim_004ab450
 /*

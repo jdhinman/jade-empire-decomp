@@ -1,6 +1,6 @@
 // Function: je_audio_004b5dd0
 // Address:  0x004b5dd0 (4 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-11-27T05:31:35.650Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_audio_004b5dd0
 /*

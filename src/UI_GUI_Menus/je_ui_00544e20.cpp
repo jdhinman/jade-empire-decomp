@@ -1,6 +1,6 @@
 // Function: je_ui_00544e20
 // Address:  0x00544e20 (270 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-11-30T10:29:10.282Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_ui_00544e20
 /*

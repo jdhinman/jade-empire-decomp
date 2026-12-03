@@ -1,6 +1,6 @@
 // Function: je_res_0064fc50
 // Address:  0x0064fc50 (11 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-12-01T17:17:16.569Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_res_0064fc50
 /*
