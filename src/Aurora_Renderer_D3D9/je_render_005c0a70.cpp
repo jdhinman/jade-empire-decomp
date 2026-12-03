@@ -1,6 +1,6 @@
 // Function: je_render_005c0a70
 // Address:  0x005c0a70 (89 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
 // Matched:  2026-11-28T13:58:51.623Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005c0a70
 /*

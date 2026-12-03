@@ -1,6 +1,6 @@
 // Function: je_crt_0055cd50
 // Address:  0x0055cd50 (219 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
 // Matched:  2026-11-30T07:30:42.255Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_0055cd50
 /*

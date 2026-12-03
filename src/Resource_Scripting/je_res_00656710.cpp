@@ -1,6 +1,6 @@
 // Function: je_res_00656710
 // Address:  0x00656710 (684 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
 // Matched:  2026-11-29T21:58:01.544Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_res_00656710
 /*

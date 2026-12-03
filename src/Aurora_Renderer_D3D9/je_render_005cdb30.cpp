@@ -1,6 +1,6 @@
 // Function: je_render_005cdb30
 // Address:  0x005cdb30 (1167 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
 // Matched:  2026-11-28T04:31:49.566Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005cdb30
 /*

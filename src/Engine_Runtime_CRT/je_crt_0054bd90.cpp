@@ -1,6 +1,6 @@
 // Function: je_crt_0054bd90
 // Address:  0x0054bd90 (136 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
 // Matched:  2026-11-29T15:29:50.705Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_0054bd90
 /*

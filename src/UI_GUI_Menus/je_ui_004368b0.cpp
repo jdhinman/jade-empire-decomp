@@ -1,6 +1,6 @@
 // Function: je_ui_004368b0
 // Address:  0x004368b0 (81 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
 // Matched:  2026-11-28T13:42:44.484Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_ui_004368b0
 /*

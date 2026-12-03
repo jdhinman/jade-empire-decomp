@@ -1,6 +1,6 @@
 // Function: je_render_0060da10
 // Address:  0x0060da10 (236 bytes)
-// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope /Z7)
 // Matched:  2026-11-30T09:03:14.389Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_0060da10
 /*
