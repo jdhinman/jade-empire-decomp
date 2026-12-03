@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005ddbb0
 /*
  * Notes:
- * Aurora renderer resource-gate sibling of sub_005ddb50 (93 bytes, frameless): same two-identifier check via PbGet plus literal-first compare, same conditional 12-byte copy from this+0x20 to arg+0x10, same early return on second mismatch. Differs only in final setup call PbFinal(arg+0x0B, this+0x2C) versus +0x0E in the sibling, indicating a neighboring sub-field or string position variant. Same register allocation (ESI arg, EDI this) and branch layout. Practical use mirrors sibling; retarget by swapping literals and preserving offsets.
+ * Aurora D3D9 small validation helper (je_render_005ddbb0), twin of 005ddb50: thiscall validating an associated record via GetStr plus literal-first comparator. First equality copies o+0x10 into this+0x20, second gate returns comparator code on mismatch else FinalHelper(o+0x0B,this+0x2C). The 0x0B vs 0x0E difference points to adjacent record variants or versioned layouts sharing the same destination slots (+0x20/+0x2C). Same MSVC2003 /O2 /Oy traits: this in edi, arg in esi, combined add esp,0xC for Get+Cmp pairs, lea for reusable Copy, destructive add for last-use Final.
  */
 
 #include "je_common.h"
