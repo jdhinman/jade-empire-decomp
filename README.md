@@ -17,7 +17,7 @@ Community compiler-matching C++ preservation project for BioWare's Jade Empire: 
 | Compiler | MSVC .NET 2003 (`cl.exe 13.10.3077`, 32-bit x86) |
 | Canonical Flags | `/O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope` |
 | Total Indexed Functions | 9,377 (2.60 MB `.text`) |
-| Verified 100% Matches | 2,011 functions (456,823 B) |
+| Verified 100% Matches | 2,014 functions (457,141 B) |
 
 ## Subsystem Breakdown
 
@@ -29,8 +29,8 @@ Community compiler-matching C++ preservation project for BioWare's Jade Empire: 
 | `UI_GUI_Menus.cpp` | 96 / 448 | 20.5 KB / 0.12 MB (16.47%) |
 | `Resource_Scripting.cpp` | 103 / 486 | 16.0 KB / 0.10 MB (15.09%) |
 | `AI_Pathing_WalkMesh.cpp` | 54 / 181 | 9.1 KB / 0.07 MB (12.27%) |
-| `Animation_Skeleton.cpp` | 68 / 246 | 16.8 KB / 0.06 MB (27.72%) |
-| `Audio_Vorbis_Sound.cpp` | 22 / 96 | 2.8 KB / 0.03 MB (8.40%) |
+| `Animation_Skeleton.cpp` | 70 / 246 | 17.0 KB / 0.06 MB (28.03%) |
+| `Audio_Vorbis_Sound.cpp` | 23 / 96 | 2.9 KB / 0.03 MB (8.76%) |
 
 ## Contributing (Zero Local Binary Needed)
 
