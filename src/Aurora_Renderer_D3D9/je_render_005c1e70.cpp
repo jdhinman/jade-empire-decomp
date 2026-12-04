@@ -5,7 +5,15 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005c1e70
 /*
  * Notes:
- * Purpose: Computes a 6-bit 3D Cohen-Sutherland clip/region outcode for a 3D point against an axis-aligned bounding box (AABB) in Aurora_Renderer_D3D9.cpp (VA 0x005c1e70, 130 bytes). Bit layout written to `*outCode`: bit 5 (0x20) = x < boxMin.x, bit 4 (0x10) = x > boxMax.x, bit 3 (0x08) = y < boxMin.y, bit 2 (0x04) = y > boxMax.y, bit 1 (0x02) = z < boxMin.z, bit 0 (0x01) = z > boxMax.z. Struct offsets: `Vector3` layout (+0x00 float x, +0x04 float y, +0x08 float z) for `point` (ECX), `boxMin` (ESI), and `boxMax` (EDI), plus `uint8_t* outCode` (EDX). Calling convention: 32-bit x86 __cdecl taking four pointer arguments on the stack and returning void with caller-cleaned stack (`ret`). VC7.1 codegen idioms: MSVC .NET 2003 (/O2 /Oy) emits x87 `fld`/`fcomp` with `fnstsw ax` + `test ah, 0x5; jp` for `<` and `test ah, 0x41; jne` for `>`, folds the shared `mov [edx], al` store across the Y-axis else-if branches, and emits an early epilogue on the Z-min branch.
+ * Aurora Engine 3D Cohen-Sutherland AABB outcode classifier (`ComputeOutcode`) in `Aurora_Renderer_D3D9.cpp` (130 bytes, `__cdecl`, taking `pPoint`, `pBoxMin`, `pBoxMax`, and `unsigned char* pOutcode`). Classifies `pPoint` against the six faces of the axis-aligned bounding box `[pBoxMin, pBoxMax]` and writes the 6-bit region mask directly into `*pOutcode`:
+ * - Bit 5 (`0x20`): `pPoint->x < pBoxMin->x` (`-X` outside)
+ * - Bit 4 (`0x10`): `pPoint->x > pBoxMax->x` (`+X` outside)
+ * - Bit 3 (`0x08`): `pPoint->y < pBoxMin->y` (`-Y` outside)
+ * - Bit 2 (`0x04`): `pPoint->y > pBoxMax->y` (`+Y` outside)
+ * - Bit 1 (`0x02`): `pPoint->z < pBoxMin->z` (`-Z` outside)
+ * - Bit 0 (`0x01`): `pPoint->z > pBoxMax->z` (`+Z` outside)
+ * 
+ * A result of `0` means `pPoint` lies inside or on the boundary of the AABB. Each axis pair is evaluated with `if / else if`, assuming `pBoxMin <= pBoxMax` on every axis. Writing directly to `*pOutcode` (rather than a local accumulator) matches MSVC 7.1's `mov byte [edx], 0x20/0x10` and cross-jumped `or al, 0x8/0x4` codegen. Called by `IntersectSegmentAABB` (`0x005c2320`) and its swept/expanded sibling (`0x005c1f00`).
  */
 
 #include "je_common.h"
