@@ -1,0 +1,76 @@
+// Function: je_crt_004eb850
+// Address:  0x004eb850 (141 bytes)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Matched:  2026-12-09T15:36:45.696Z
+// Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_004eb850
+/*
+ * Notes:
+ * Subsystem: Key-Value Mapping Table Lookup (`CMappingTable`, `CExoArrayList<CMappingEntry*>`).
+ * 
+ * Role: `CMappingTable::FindEntryByValue(int nValue)` (`__thiscall`, 1 stack parameter) searches the table's `CExoArrayList<CMappingEntry*>` for the first entry whose `m_nValue` field equals `nValue`, returning a pointer to that entry or `NULL` if none is found.
+ * 
+ * Parameters & Key Struct Offsets:
+ * - `this` (`ecx`, preserved in `edi`): Owning table container.
+ *   - `+0xa10`: `CExoArrayList<CMappingEntry*> m_aEntries` (`m_nNum` at `+0xa10`, `m_nAllocated` at `+0xa14`, `m_pElements` at `+0xa18`).
+ * - `CMappingEntry`:
+ *   - `+0x08`: `int m_nValue` — target field compared against `nValue`.
+ * - `nValue` (`[esp+0x10]` after three callee-saved pushes, cached in `ebx` inside the non-empty branch): Lookup value.
+ * 
+ * Algorithm & Side Effects:
+ * 1. Iterates `int i = 0` (`esi`) while `i < m_aEntries.m_nNum` (re-reading `[edi+0xa10]` each iteration).
+ * 2. Indexes `m_aEntries[i]` with inlined `CExoArrayList::operator[]` bounds checking (`exobase.h` line `0x72b`) and compares `m_aEntries[i]->m_nValue == nValue`.
+ * 3. On match, re-indexes `m_aEntries[i]` (emitting a second inlined bounds check) and returns the `CMappingEntry*` pointer.
+ * 4. Returns `NULL` (`xor eax, eax`) if the list is empty or no entry matches.
+ * 
+ * Compiler Codegen Notes:
+ * Unlike its sister `FindValueByKey`, `FindEntryByValue` does not cache `m_aEntries.m_nNum` in a local and uses an early `return m_aEntries[i]`, allowing `nValue` to use `ebx` without touching `ebp`.
+ */
+
+struct CExoDebug {
+    void AssertFailure(int nLine, const char* szFile, int bFatal);
+};
+
+struct CExoBase {
+    unsigned char m_pad00[0x8];
+    CExoDebug* m_pDebug;
+};
+
+extern CExoBase* g_pExoBase;
+
+template <typename T>
+struct CExoArrayList {
+    int m_nNum;
+    int m_nAllocated;
+    T* m_pElements;
+
+    T& operator[](int nIndex) {
+        if (nIndex < 0 || nIndex >= m_nNum) {
+            g_pExoBase->m_pDebug->AssertFailure(
+                0x72b, "c:\\backup\\bioware\\jadepc\\commoninclude\\exobase.h", 0);
+        }
+        return m_pElements[nIndex];
+    }
+};
+
+struct CMappingEntry {
+    unsigned char m_pad00[0x4];
+    int m_nKey;
+    int m_nValue;
+};
+
+class CMappingTable {
+public:
+    unsigned char m_pad00[0xa10];
+    CExoArrayList<CMappingEntry*> m_aEntries;
+
+    CMappingEntry* FindEntryByValue(int nValue);
+};
+
+CMappingEntry* CMappingTable::FindEntryByValue(int nValue) {
+    for (int i = 0; i < m_aEntries.m_nNum; ++i) {
+        if (m_aEntries[i]->m_nValue == nValue) {
+            return m_aEntries[i];
+        }
+    }
+    return 0;
+}
