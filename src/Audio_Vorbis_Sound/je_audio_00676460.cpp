@@ -5,22 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_audio_00676460
 /*
  * Notes:
- * CSoundInstance::ReleaseAndReset (0x00676460, 192 bytes) tears down an active sound instance in SoundAPI.cpp, freeing attached audio filters, detaching from its game-world emitter, stopping channel playback, and returning the instance to the sound manager pool.
- * 
- * Parameters:
- * - this (ecx): CSoundInstance with m_pChannel (+0x0), m_pOwner (+0x4), m_nEmitterHandle (+0xc), m_pAssetEntry (+0x20), m_nSoundId (+0x2c), m_sSoundResRef (+0x30), m_nPlaybackState (+0x3c), m_bAttachedToOwner (+0x40), and four filter pointers at +0x48..+0x54.
- * - int bImmediate ([esp+0x4]): Forwarded to CSoundChannel::StopInstance (0x00677740) when a channel is active.
- * 
- * Algorithm and side effects:
- * 1. Resets m_nSoundId to g_nInvalidSoundHandle (0x0075b394), clears m_sSoundResRef to "" via CExoString::operator= (0x006537b0), and zeros m_nPlaybackState.
- * 2. Deletes m_pPrimaryFilter (+0x4c), m_pSecondaryFilter (+0x48), m_pSpatialFilter (+0x50), and m_pEnvFilter (+0x54) via virtual deleting destructor (vtable +0x0) and nulls all four slots.
- * 3. If g_pSoundManager (0x0076c92c) is non-null and initialized (+0x260 != 0):
- *    - Detaches m_nEmitterHandle from m_pOwner (0x0059f310) when m_bAttachedToOwner is set, then clears the flag.
- *    - If m_pChannel is non-null, calls m_pChannel->StopInstance(this, bImmediate) and returns.
- *    - Otherwise decrements m_pAssetEntry->m_nActiveRefCount (+0x8) if non-zero via inline DecrementRefCount(), and calls g_pSoundManager->RecycleSoundInstance(this, 1) (0x0066ca20).
- * 
- * Compiler notes:
- * Encapsulating the non-zero refcount decrement inside inline CSoundAssetEntry::DecrementRefCount() produces add ecx, 0xffffffff rather than dec ecx, matching all 75 instructions at 100.00%.
+ * Je_audio_00676460 is the sound-object teardown path in Audio_Vorbis_Sound.cpp: a __thiscall member (this in ECX, one int flag on the stack, epilogue ret 4) that unlinks one sound instance from the audio subsystem and hands it back for destruction. Field map recovered from the codegen: +0x00 holds the detach interface (its method is entered with ECX set to that interface and receives the object plus the caller flag), +0x04 is a token object used together with the int at +0x0c, +0x20 points to a block whose +0x08 dword is a plain reference count, +0x2c receives the global at 0x0075b394 (last-touch stamp), +0x30 is an 8-byte CExoString pair (char pointer plus buffer length) reinitialised to the engine default string through a thiscall assignment at 0x006537b0, +0x3c is a flag cleared on entry, +0x40 is an ownership flag, and +0x48/+0x4c/+0x50/+0x54 hold four reference-counted child pointers. Each child is released through virtual slot 0 with the literal argument 1 and then zeroed; +0x4c and +0x48 are cleared before the +0x50/+0x54 pair is examined, which is why the target interleaves those two stores between the compare and the branch. The second half is guarded by the manager singleton at 0x0076c92c and its runtime flag at +0x260: when the sound still owns an interface the teardown forwards to that interface detach method (this = interface, arguments = sound and flag), otherwise it decrements the block refcount and lets the manager finalise the object via the thiscall at 0x0066ca20 with this = manager and arguments (sound, 1). Codegen notes that make the match exact: MSVC 2003 hoists the constant zero into EDI once and reuses cmp reg,edi for every null test; the +0x3c store is scheduled between the compare and the branch; the refcount decrement is emitted as mov/add -1/mov rather than dec, so it must be written as an assignment; and the final call reloads the manager global into ECX instead of reusing the earlier load, the signature of a manager member call rather than a free __stdcall helper. Modding relevance: patching here changes how sounds are released, so audio-thread races and leaked child voice objects show up immediately; the global at 0x0075b394 is a shared stamp, so any change to the store order is visible in the audio debug view.
  */
 
 class CExoString {
