@@ -5,7 +5,21 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_0059ac80
 /*
  * Notes:
- * Renders the debug "save texture to file" path of the Aurora D3D9 renderer. The function takes one __cdecl stack argument, the scene object; it is not __thiscall, because the pointer arrives at [esp+4] and the callee leaves it on the stack. After a null check it calls virtual slot 1 (GetDevice) on the object; the compiler does not cache that call, so the source invokes the accessor twice. The device's field at 0x4C is a slot index into the global device texture table at 0x76FABC, an array of DWORD texture handles, and the resolved handle stays in EDI across the following GetName call. GetName is virtual slot 0x58 and returns const char*. With a live handle the name is formatted into a 256-byte stack buffer as "TexSave\<name>.dds" and passed to D3DXSaveTextureToFileA with format 4 (DDS) and a null palette; otherwise the name is written to the D3D error log (sub_596CE0) with the "No device texture" message. The 256-byte char array is what makes VC7.1 emit the /GS cookie: mov eax, ds:0x769DF4 into [esp+0x104] and __security_check_cookie before both returns. Handy for mods that want to dump live textures: hook the object's GetName to steer the file name, or walk the global texture table to enumerate bound textures.
+ * Role / Subsystem:
+ * `SaveTextureToFile` is a Direct3D 9 renderer debug utility (`Aurora_Renderer_D3D9.cpp`) that dumps an engine texture resource to disk as `TexSave\<name>.dds` via D3DX, or logs a diagnostic message if no backing Direct3D device texture exists. Called from `0x005F6700`, `0x005F91B0`, and `0x006323F0`.
+ * 
+ * Parameters & Key Struct Offsets:
+ * - `pTexture` (`[esp+0x4]`, `cdecl`): pointer to `CTextureResource`.
+ * - `CTextureResource` virtual methods: `GetTextureData()` at vtable `+0x04` and `GetName()` at vtable `+0x58`.
+ * - `CTextureData + 0x4C`: `int32_t m_nDeviceTextureIndex`, indexing into global `g_pDeviceTextures` (`0x0076FABC`, array of `IDirect3DBaseTexture9*`).
+ * - Local stack frame (`0x104` bytes): `char szFileName[256]` plus a 4-byte MSVC 7.1 `/GS` security cookie (`0x00769DF4`) validated via `__security_check_cookie` (`0x006B2A40`).
+ * - Callees: `sprintf` (`0x006B2F2B`), `D3DXSaveTextureToFileA` (`0x0069C5B6`, `__stdcall` with `D3DXIFF_DDS = 4`), and `DebugPrintf` (`0x00596CE0`).
+ * 
+ * Algorithm & Edge Cases:
+ * Returns immediately if `pTexture` or `pTexture->GetTextureData()` is null. Otherwise fetches `pDeviceTex = g_pDeviceTextures[pTexture->GetTextureData()->m_nDeviceTextureIndex]` and `szName = pTexture->GetName()`. If `pDeviceTex` is non-null, formats `"TexSave\\%s.dds"` into `szFileName` and writes the DDS via `D3DXSaveTextureToFileA(szFileName, 4, pDeviceTex, NULL)`. Otherwise logs `"SaveTextureToFile(): No device texture for %s!\n"`.
+ * 
+ * Compiler Codegen:
+ * MSVC 7.1 `/O2 /GS` shrink-wraps `push edi`, hoists `push eax` (`szName`) ahead of `je` because both branches pass `szName` as their last stack argument, and emits two security-cookie epilogues (`pop edi; pop esi; mov ecx, [esp+0x100]` vs shared tail `mov ecx, [esp+0x104]; pop esi`), matching all 51 instructions cleanly.
  */
 
 #include "je_common.h"
