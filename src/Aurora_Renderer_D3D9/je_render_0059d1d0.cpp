@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_0059d1d0
 /*
  * Notes:
- * Sibling predicate of the 0x1001 test, requiring bits 0 and 13. It distinguishes a second mode from the family's base state. Because the test is an all-bits-present compare, clearing either bit disables it.
+ * Sibling predicate of the 0x1001 test in the same family of bitfield checks. It requires bits 0 and 13 together, which distinguishes a second mode from the family's base state. The test is an all-bits-present compare rather than an any-bit test, so clearing either bit disables it; nothing is cached and nothing is written, which makes it safe to call per frame. The two immediates carry the whole meaning, so patching them consistently retargets which combination the renderer treats as enabled.
  */
 
 struct S { unsigned int bits; bool Has(); };

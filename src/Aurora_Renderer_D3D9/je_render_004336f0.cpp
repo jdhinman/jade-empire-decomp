@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_004336f0
 /*
  * Notes:
- * Destructor-style helper that releases two owned sub-objects. The second release is a tail jump, so the callee returns straight to the outer caller; the saved ESI proves the first call clobbers it. Null checks live in the callees, so this runs both releases unconditionally.
+ * Destructor-style helper that releases two owned sub-objects in a fixed order. Saving ESI proves the first call clobbers caller-saved registers, and the tail jump on the second call means the callee returns directly to the outer caller. There are no null checks here, so both releases are unconditional and the sub-object cleanup routines must tolerate being called on whatever they are given; the ordering is meaningful when the second object references the first.
  */
 
 struct A { void A1(); };

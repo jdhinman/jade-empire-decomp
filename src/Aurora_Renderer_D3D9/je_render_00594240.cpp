@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_00594240
 /*
  * Notes:
- * Flat 3-per-row table lookup, most likely a per-vertex or per-triangle stride of three scalars. The index math is not bounds checked. Any code that depends on the row layout can be retargeted by changing the stride, and the base is the object itself, so this is an ideal hook for remapping a table without touching its producer.
+ * Flat lookup into a table with three dwords per row, most likely a per-vertex or per-triangle stride. The index is computed as a*3+b with no bounds checking, so callers own the range. Because the base is the object itself, the table is inline in the structure rather than behind a pointer, which means the row count is fixed at compile time. Changing the stride changes the layout contract for every producer of the table, so it is the one constant to keep in sync when repurposing this accessor.
  */
 
 struct S { int data[1]; int Get(int a, int b); };

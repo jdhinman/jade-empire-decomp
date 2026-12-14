@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005ca1d0
 /*
  * Notes:
- * Thin forwarding wrapper around a global singleton: the pointer global is loaded, the int argument pushed, and the call made with the singleton in ECX. Replacing the global pointer redirects the call, which makes this a convenient hook for swapping renderer singletons.
+ * Thin forwarding wrapper around a global singleton: the pointer global is loaded into ECX as `this`, the argument is pushed and the call made. Because the global is dereferenced rather than used as an address, replacing the pointer redirects every caller of this wrapper, which makes it a convenient seam for swapping renderer singletons or intercepting a device command stream. The wrapper performs no validation, so the global must be non-null whenever the function runs.
  */
 
 struct G { void Method(int x); };

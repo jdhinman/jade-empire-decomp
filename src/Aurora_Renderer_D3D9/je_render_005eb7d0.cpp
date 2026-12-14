@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005eb7d0
 /*
  * Notes:
- * Resets a three-field sub-structure and then notifies a helper with a null handle, which is the classic release-then-clear shape. The helper is stdcall, so the frame is cleaned by the callee and there is no add esp afterwards. Zeroing the pointer before the call means the object is already consistent if the helper re-enters.
+ * Resets a three-field sub-structure and then notifies a helper with a null handle, the classic release-then-clear shape. The zeroing order (counters first, pointer last) means the pointer is still valid if the helper re-enters during the call, but the notification receives null explicitly. The helper is stdcall, so no stack fixup follows the call. Zeroing in this particular order is what pins the source form, and the same function appears twice in the translation unit for two different object types.
  */
 
 extern void __stdcall Helper(void* p);

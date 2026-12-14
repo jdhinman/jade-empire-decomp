@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_006293b0
 /*
  * Notes:
- * Default constructor of a small Aurora renderer helper. It stores zero into the four leading dwords, so the object starts with all four fields cleared; there is no vtable store, meaning the class has no virtuals and no other initialisation. Modders can rely on these four fields being zero right after construction.
+ * Default constructor of a small Aurora renderer helper. All four leading dwords are cleared and the object address is returned in EAX, which is the signature MSVC emits for a constructor whose value may be used in an expression. No vtable store appears, so the class is non-polymorphic and has no base class with state; everything the object needs at construction time is these four zero dwords. Mods that add fields should place them after +0x10 to avoid disturbing callers that assume the first four dwords are zero, and hooking this constructor is the cheapest way to observe every instance the renderer creates.
  */
 
 struct S { int a, b, c, d; S(); };

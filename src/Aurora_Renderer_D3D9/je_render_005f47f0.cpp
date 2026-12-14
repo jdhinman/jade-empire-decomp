@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005f47f0
 /*
  * Notes:
- * Plain cdecl call site: argument one is the constant 4 and argument two is the dword global. It is a convenience wrapper so callers do not have to remember the constant mode value; patching the pushed 4 changes the mode passed to the shared helper.
+ * Convenience wrapper around a shared helper: it supplies the fixed first argument 4 so that callers do not have to remember the mode, and forwards the global as the second. The manual stack cleanup after the call proves the target is cdecl, which matters when relocating or intercepting it. Patching the pushed 4 changes the mode for every caller of this wrapper, and replacing the global changes only the payload.
  */
 
 extern int g_value;

@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005dc050
 /*
  * Notes:
- * Sibling of the +0xc/+0x10 setter: it writes the argument pair to +0x4/+0x8. The leading dword at +0x0 is untouched, which usually holds a vtable or type tag. Straight assignment with no validation.
+ * Sibling of the +0xc/+0x10 setter: same body, but the pair lands at +0x4/+0x8, immediately after the object's first dword. That leading dword is left untouched, which usually means it is a vtable or type tag the setter must not disturb. Straight assignment with no validation, so range checking belongs to the consumer. Because the two couples are adjacent, a mod that repurposes the object should keep straight which accessor writes which pair.
  */
 
 struct S { int pad0; int a; int b; void Set(int x, int y); };

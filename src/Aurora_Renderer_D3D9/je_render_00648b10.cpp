@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_00648b10
 /*
  * Notes:
- * Accessor over an array of object pointers stored at +0x24. The index is not bounds checked, so callers must pass a valid slot. It returns the second dword of the pointed-to object, which behaves like a small handle/ID field. Useful hook point for renderer state lookups.
+ * Accessor over a dense array of object pointers held at +0x24. The index is not bounds checked, so callers must pass a live slot; out-of-range values read past the array and will crash. It returns the second dword of the pointed-to object, which behaves like a small handle or type id. Because the table pointer is a plain field, swapping the array behind the object reroutes every accessor in this family at once, and that is the cleanest hook for substituting renderer state.
  */
 
 struct T { char pad[0x4]; int v; };

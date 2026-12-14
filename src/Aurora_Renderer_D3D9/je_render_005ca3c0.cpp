@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005ca3c0
 /*
  * Notes:
- * Write-through cache guard for a renderer tunable. It avoids dirtying the global when the value is unchanged, which matters because other code may poll the global to detect changes. Mods that need to force a refresh should write the global directly instead of calling this, since an equal value is a no-op.
+ * Write-through cache guard for a renderer tunable stored in a plain global. The comparison means an unchanged value does not dirty memory, which matters when other code polls the global to notice changes, and it also keeps the store out of the cache line when nothing meaningful happened. Anything that must force a refresh has to write the global directly instead of calling this, since passing the current value is a no-op. The function is the ideal hook for observing tunable changes as they happen.
  */
 
 extern int g_val;

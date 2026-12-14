@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_005a1530
 /*
  * Notes:
- * Small extent/volume helper that multiplies three adjacent floats (a cached width/height/depth triple). Because it returns on the FP stack there is no frame and no memory traffic. Callers see zero when any factor is zero, which makes it a cheap 'is degenerate' test as well.
+ * Extent or volume helper that multiplies a cached width/height/depth triple. It returns straight on the x87 stack with no frame and no memory writes, so it is cheap enough for per-frame use and trivially safe to call. A zero in any factor yields zero, which lets callers use it as a degenerate-size test as well. The reverse multiplication order relative to the field order is a reminder that the source wrote the operands z-first; changing the order would still compute the same value but would not match.
  */
 
 struct S { char pad[0x13c]; float x, y, z; float Vol(); };

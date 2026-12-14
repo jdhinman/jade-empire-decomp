@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_0063e4c0
 /*
  * Notes:
- * Small policy getter that maps a boolean global to one of two constants (0x30 and 0x11) using the mask trick c2 emits for two values differing by 0x1f. Flipping the global at runtime switches the renderer between the two modes; patching the two immediates changes the returned codes.
+ * Small policy getter that maps a boolean global to one of two constants. The code is branch free: negating AL sets the carry flag from the non-zero test, sbb turns that into 0 or -1, the mask narrows it to 0x1f and the add biases it to 0x11. The relationship 0x30 - 0x11 = 0x1f is what allows the mask trick, so the two constants cannot be changed independently without losing the shape. Flipping the global at runtime switches the renderer between the two modes.
  */
 
 extern bool g_flag;

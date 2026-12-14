@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_0063e4a0
 /*
  * Notes:
- * Shutdown/reset hook that zeroes a global mode dword and notifies the subsystem with a zero handle. The global is cleared before the call so re-entrant code sees the cleared state. Patching the push immediate changes what the notification carries.
+ * Shutdown/reset hook: the mode global is cleared before the notification so that any code run by the helper observes the cleared state rather than the old one. The single `pop ecx` after the call proves the target is cdecl, which matters when relocating or intercepting it. Patching the pushed immediate changes what the notification carries, and the global can be left set by patching out the store if a subsystem must survive the reset.
  */
 
 extern int g_flag;
