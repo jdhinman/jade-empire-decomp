@@ -1,0 +1,21 @@
+// Function: je_crt_006e06e0
+// Address:  0x006e06e0 (20 bytes)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Matched:  2026-12-14T18:53:54.176Z
+// Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_006e06e0
+/*
+ * Notes:
+ * DestroyGlobalStringArray2 is a CRT atexit cleanup thunk generated for a static/global 2-element array of 12-byte objects in the global data segment. Using the __cdecl convention with zero parameters (ret), it invokes the MSVC runtime helper __ehvec_dtor (__stdcall) to destroy both elements in reverse order during shutdown.
+ * 
+ * It passes the array base address, element stride of 0x0C (12) bytes, element count of 2, and the per-element destructor function pointer to __ehvec_dtor, which cleans up its own 16 bytes of stack arguments under __stdcall.
+ * 
+ * Under MSVC 7.1 /O2, calling the __stdcall vector destructor helper directly emits the exact 6-instruction thunk (four pushes, call, ret) matching all 20 bytes.
+ */
+
+extern "C" void __stdcall EhVecDtor(void* pArray, unsigned int nElemSize, int nCount, void (__cdecl *pDtor)(void*));
+extern void __cdecl DestroyExoStringElem(void* pElem);
+extern unsigned char g_aGlobalStrings2[2 * 0xc];
+
+void __cdecl DestroyGlobalStringArray2() {
+    EhVecDtor(g_aGlobalStrings2, 0xc, 2, DestroyExoStringElem);
+}
