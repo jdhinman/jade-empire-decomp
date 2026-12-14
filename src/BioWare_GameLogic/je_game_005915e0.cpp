@@ -1,0 +1,41 @@
+// Function: je_game_005915e0
+// Address:  0x005915e0 (30 bytes)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Matched:  2026-12-14T20:12:53.441Z
+// Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_game_005915e0
+/*
+ * Notes:
+ * MSVC compiler-generated scalar deleting destructor for a BioWare game menu panel class (`CSWGameMenuPanel`, vtable slot 0 in `BioWare_GameLogic.cpp`).
+ * 
+ * Calling convention and parameters:
+ * - Uses x86 __thiscall: `this` pointer passed in ECX, single 32-bit unsigned flags parameter (`nFlags`) passed on the stack at `[esp+0x8]` after saving ESI, cleaned up by callee (`ret 0x4`).
+ * - Returns the original `this` pointer in EAX.
+ * 
+ * Algorithm and side effects:
+ * 1. Preserves ESI on the stack and caches `this` from ECX in ESI so the pointer survives the destructor call.
+ * 2. Invokes the non-deleting class destructor (`CSWGameMenuPanel::Destruct`), which tears down 8 SEH-tracked embedded sub-objects (beginning with the member at offset +0x1244) and base-class state.
+ * 3. Tests bit 0 of `nFlags` (`test byte ptr [esp+0x8], 1`). When set (`delete pPanel`), calls global `operator delete(this)` and adjusts ESP by 4 bytes (`__cdecl`). When clear, skips heap deallocation.
+ * 4. Restores ESI and returns `this` in EAX.
+ * 
+ * Edge cases and codegen notes:
+ * - Exact 30-byte MSVC 7.1 `/O2` scalar deleting destructor thunk (11 instructions, zero local stack allocation beyond saved ESI).
+ * - Polymorphic deletion of this menu panel dispatches through vtable slot 0 directly to this thunk.
+ */
+
+#include <stddef.h>
+
+void operator delete(void* pMemory);
+
+class CSWGameMenuPanel {
+public:
+    void Destruct();
+    void* ScalarDeletingDestructor(unsigned int nFlags);
+};
+
+void* CSWGameMenuPanel::ScalarDeletingDestructor(unsigned int nFlags) {
+    Destruct();
+    if (nFlags & 1) {
+        operator delete(this);
+    }
+    return this;
+}
