@@ -1,0 +1,33 @@
+// Function: je_res_00656be0
+// Address:  0x00656be0 (32 bytes)
+// Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
+// Matched:  2026-12-14T20:32:15.945Z
+// Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_res_00656be0
+/*
+ * Notes:
+ * Subsystem & Role:
+ * Converting constructor (`CExoResRef::CExoResRef(const char*)`, adjacent to `exoresman.cpp` in `Resource_Scripting.cpp`) that initializes a 16-byte Aurora resource reference (`CExoResRef`) by delegating to `CExoResRef::operator=(const char*)` (`0x006550e0`).
+ * 
+ * Parameters & ABI:
+ * Uses standard MSVC `__thiscall` constructor convention (`this` in `ECX`, `const char* szName` at `[esp+0x4]`, callee-cleaned via `ret 0x4`, returning `this` in `EAX`).
+ * 
+ * Algorithm & Side Effects:
+ * 1. Loads `szName` into `EAX`, reserves 16 bytes on the stack (`sub esp, 0x10`) for the discarded by-value `CExoResRef` return temporary of `operator=`, and saves `ESI`.
+ * 2. Caches `this` in `ESI`, pushes `szName` and the address of the 16-byte stack temporary (`lea ecx, [esp+0x8]; push ecx`), sets `ECX = ESI`, and invokes `CExoResRef::operator=(const char*)` (`0x006550e0`).
+ * 3. Returns `this` in `EAX`, restores `ESI` and stack (`add esp, 0x10`), and cleans the 4-byte argument (`ret 0x4`).
+ * 
+ * Compiler Codegen Notes:
+ * Because `operator=` returns a 16-byte `CExoResRef` by value rather than by reference, `*this = szName;` forces MSVC 7.1 `/O2 /Oy` to allocate a 16-byte hidden return buffer on the stack, reproducing all 13 instructions (32 bytes) with zero stack delta.
+ */
+
+class CExoResRef {
+public:
+    char m_resRef[16];
+
+    CExoResRef operator=(const char* szName);
+    CExoResRef(const char* szName);
+};
+
+CExoResRef::CExoResRef(const char* szName) {
+    *this = szName;
+}
