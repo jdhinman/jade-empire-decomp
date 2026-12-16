@@ -5,7 +5,7 @@
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_ai_00401320
 /*
  * Notes:
- * Tiny __thiscall two-field constructor from AI_Pathing_WalkMesh.cpp: this arrives in ECX, one int argument on the stack, and ret 0x4 cleans it. It writes the constant 4 into field +0x0 (a kind/tag discriminator) and the argument into +0x4 (value or index). The decisive codegen detail is the constructor's implicit this-return: it forces mov eax,ecx at entry, and since ECX is then reused to stage the argument, both stores address memory through EAX. Rewriting the same body as a void setter lets the allocator pick a different scratch register (argument in EAX, stores through ECX), so the constructor shape is what makes the bytes match. No calls, no locals, no stack frame beyond the argument slot.
+ * CNode::CNode(int value) (AI_Pathing_WalkMesh.cpp, VA 0x00401320, 18 B): tiny __thiscall two-field constructor. this in ECX, one int stack arg (ret 0x4 cleans). Writes constant 4 into field +0x0 (kind/tag discriminator) and the argument into +0x4 (value/index). Decisive codegen detail: the constructor's implicit this-return forces 'mov eax,ecx' at entry, and ECX is then reused to stage the argument, so both stores address memory through EAX. A void setter with the same body lets the allocator pick a different scratch register, so the ctor shape is what makes the bytes match. No calls, no locals, no frame beyond the arg slot. Callers je_crt_0049d1c0/je_crt_004a0020. Register mapping: ecx = this; eax = this (saved); [esp+4] = value argument.
  */
 
 struct CNode
