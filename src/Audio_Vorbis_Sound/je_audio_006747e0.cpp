@@ -1,5 +1,5 @@
 // Function: je_audio_006747e0
-// Address:  0x006747e0 (992 bytes)
+// Address:  0x006747e0 (670 bytes)
 // Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-12-15T12:33:00.883Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_audio_006747e0

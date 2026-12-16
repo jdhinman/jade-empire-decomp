@@ -1,5 +1,5 @@
 // Function: je_crt_004fff40
-// Address:  0x004fff40 (100 bytes)
+// Address:  0x004fff40 (81 bytes)
 // Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-12-10T13:38:06.978Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_004fff40

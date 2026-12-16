@@ -1,5 +1,5 @@
 // Function: je_ui_0044b5e0
-// Address:  0x0044b5e0 (116 bytes)
+// Address:  0x0044b5e0 (67 bytes)
 // Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-12-04T00:06:26.187Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_ui_0044b5e0

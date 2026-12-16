@@ -1,5 +1,5 @@
 // Function: je_anim_0045ec30
-// Address:  0x0045ec30 (1455 bytes)
+// Address:  0x0045ec30 (1352 bytes)
 // Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-12-09T22:11:57.082Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_anim_0045ec30

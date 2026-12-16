@@ -1,5 +1,5 @@
 // Function: je_res_00655d80
-// Address:  0x00655d80 (392 bytes)
+// Address:  0x00655d80 (374 bytes)
 // Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-12-15T09:53:30.216Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_res_00655d80

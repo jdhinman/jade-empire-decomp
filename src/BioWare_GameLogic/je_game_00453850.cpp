@@ -1,5 +1,5 @@
 // Function: je_game_00453850
-// Address:  0x00453850 (470 bytes)
+// Address:  0x00453850 (315 bytes)
 // Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-12-15T11:08:26.595Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_game_00453850

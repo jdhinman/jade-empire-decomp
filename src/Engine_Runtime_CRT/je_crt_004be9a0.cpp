@@ -1,5 +1,5 @@
 // Function: je_crt_004be9a0
-// Address:  0x004be9a0 (600 bytes)
+// Address:  0x004be9a0 (555 bytes)
 // Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-12-09T15:24:45.342Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_crt_004be9a0

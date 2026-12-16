@@ -1,5 +1,5 @@
 // Function: je_render_00596e40
-// Address:  0x00596e40 (567 bytes)
+// Address:  0x00596e40 (343 bytes)
 // Project:  jade-empire-se (msvc-2003 /O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope)
 // Matched:  2026-11-28T04:01:06.804Z
 // Live URL: https://mirage.fyi/p/jade-empire-se/fn/je_render_00596e40
