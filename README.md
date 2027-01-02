@@ -17,17 +17,17 @@ Community compiler-matching C++ preservation project for BioWare's Jade Empire: 
 | Compiler | MSVC .NET 2003 (`cl.exe 13.10.3077`, 32-bit x86) |
 | Canonical Flags | `/O2 /Ob2 /Oi /Oy /GS /EHsc /GR- /Zc:forScope` |
 | Total Indexed Functions | 9,424 (2.59 MB `.text`) |
-| Verified 100% Matches | 8,583 functions (2,106,238 B) |
+| Verified 100% Matches | 8,587 functions (2,107,402 B) |
 
 ## Subsystem Breakdown
 
 | Subsystem | Functions Matched | Bytes Matched |
 |---|---|---|
-| `Engine_Runtime_CRT.cpp` | 2,865 / 3,336 | 709.8 KB / 0.93 MB (74.90%) |
+| `Engine_Runtime_CRT.cpp` | 2,867 / 3,336 | 710.3 KB / 0.93 MB (74.95%) |
 | `Aurora_Renderer_D3D9.cpp` | 2,276 / 2,469 | 549.6 KB / 0.73 MB (74.02%) |
-| `BioWare_GameLogic.cpp` | 2,062 / 2,152 | 470.7 KB / 0.55 MB (83.64%) |
+| `BioWare_GameLogic.cpp` | 2,063 / 2,152 | 470.9 KB / 0.55 MB (83.68%) |
 | `UI_GUI_Menus.cpp` | 435 / 452 | 112.3 KB / 0.12 MB (91.05%) |
-| `Resource_Scripting.cpp` | 455 / 488 | 84.6 KB / 0.10 MB (80.13%) |
+| `Resource_Scripting.cpp` | 456 / 488 | 85.1 KB / 0.10 MB (80.57%) |
 | `AI_Pathing_WalkMesh.cpp` | 162 / 183 | 52.7 KB / 0.07 MB (71.85%) |
 | `Animation_Skeleton.cpp` | 235 / 247 | 50.1 KB / 0.06 MB (85.56%) |
 | `Audio_Vorbis_Sound.cpp` | 93 / 97 | 27.0 KB / 0.03 MB (81.15%) |
